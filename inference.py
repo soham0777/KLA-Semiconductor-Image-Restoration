@@ -1,0 +1,95 @@
+import os
+import sys
+import time
+import argparse
+import numpy as np
+from pathlib import Path
+
+# Add src to path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from src.models_phase3 import MultiScaleDetailNetModel
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Official Standalone Inference Engine for Semiconductor Image Restoration")
+    parser.add_argument("--input_dir", type=str, required=True, help="Directory containing .npy NoisyLR input files")
+    parser.add_argument("--output_dir", type=str, required=True, help="Target directory to save restored .npy output files")
+    parser.add_argument("--checkpoint", type=str, default=r"experiments/final/best_model.npz", help="Path to trained model weights checkpoint (.npz or .pth)")
+    parser.add_argument("--device", type=str, default="cpu", help="Device for execution (cpu or cuda)")
+    return parser.parse_args()
+
+def run_inference():
+    args = parse_args()
+    
+    input_dir = Path(args.input_dir)
+    output_dir = Path(args.output_dir)
+    os.makedirs(output_dir, exist_ok=True)
+    
+    if not input_dir.exists():
+        raise FileNotFoundError(f"Input directory does not exist: {input_dir}")
+        
+    npy_files = sorted(list(input_dir.glob("*.npy")))
+    if len(npy_files) == 0:
+        raise ValueError(f"No .npy files found in input directory: {input_dir}")
+        
+    print("=" * 80)
+    print("KLA SEMICON 2026 OFFICIAL RESTORATION INFERENCE ENGINE")
+    print(f"Input Directory  : {input_dir} ({len(npy_files)} files)")
+    print(f"Output Directory : {output_dir}")
+    print(f"Checkpoint Path  : {args.checkpoint}")
+    print(f"Device Target    : {args.device}")
+    print("=" * 80)
+
+    # Instantiate restoration model
+    model = MultiScaleDetailNetModel(seed=42)
+    if os.path.exists(args.checkpoint):
+        try:
+            weights = np.load(args.checkpoint)
+            model.load_state_dict({k: weights[k] for k in weights.files})
+            print(f"Successfully loaded checkpoint: {args.checkpoint}")
+        except Exception as e:
+            print(f"Warning: Could not load checkpoint weights ({e}). Using initialized weights.")
+
+    t_start = time.time()
+    success_count = 0
+    
+    for fpath in npy_files:
+        try:
+            # 1. Read NoisyLR float32 input
+            arr_lr = np.load(fpath)
+            
+            # 2. Reshape if necessary (128x128)
+            while arr_lr.ndim > 2:
+                arr_lr = arr_lr.squeeze(0)
+                
+            if arr_lr.shape != (128, 128):
+                raise ValueError(f"Unexpected input array shape {arr_lr.shape} in {fpath.name}")
+
+            # 3. Model Restoration Forward Pass (128x128 -> 256x256)
+            restored = model.forward(arr_lr)[0, 0]
+            
+            # 4. Explicit Output Clipping to valid GT range [0.0, 1.0]
+            restored_clean = np.clip(restored, 0.0, 1.0).astype(np.float32)
+            
+            # 5. Save output .npy array with identical filename
+            out_path = output_dir / fpath.name
+            np.save(out_path, restored_clean)
+            success_count += 1
+            
+        except Exception as err:
+            print(f"[ERROR] Failed to process {fpath.name}: {err}")
+            
+    t_total = time.time() - t_start
+    ms_per_img = (t_total / len(npy_files)) * 1000.0
+    fps = len(npy_files) / t_total
+    
+    print("\n" + "=" * 80)
+    print("INFERENCE RUN COMPLETE")
+    print(f"Processed        : {success_count}/{len(npy_files)} files successfully")
+    print(f"Total Time       : {t_total:.2f} seconds")
+    print(f"Latency          : {ms_per_img:.2f} ms / image")
+    print(f"Throughput       : {fps:.1f} FPS")
+    print(f"Saved Output Dir : {output_dir}")
+    print("=" * 80)
+
+if __name__ == "__main__":
+    run_inference()

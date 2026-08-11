@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software or architecture in your research, please cite it as below."
+title: "AI-Based Restoration of Degraded Images for Semiconductor Inspection"
+abstract: "An ultra-lightweight dual-branch restoration network for recovering high-resolution semiconductor inspection images from noisy low-resolution observations."
+version: 1.0.0
+date-released: 2026-08-11
+authors:
+  - family-names: "SEMICON India Hackathon Team"
+    given-names: "ML Engineering Division"
+repository-code: "https://github.com/KLA-Hackathon-2026/KLA-Semiconductor-Image-Restoration"
+keywords:
+  - semiconductor
+  - image-restoration
+  - deep-learning
+  - computer-vision
+  - super-resolution

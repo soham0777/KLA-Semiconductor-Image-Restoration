@@ -1,0 +1,8 @@
+{
+    "experiment_id": "exp_005_best_ssim",
+    "architecture": "Dual-Branch Detail Net",
+    "loss_function": "L1 + SSIM",
+    "preprocessing": "raw",
+    "synthetic_augmentation": false,
+    "notes": "Added SSIM structural preservation loss"
+}

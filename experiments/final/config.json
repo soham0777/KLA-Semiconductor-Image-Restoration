@@ -1,0 +1,8 @@
+{
+    "experiment_id": "exp_010_final_candidate",
+    "architecture": "Dual-Branch Detail Restoration Network",
+    "loss_function": "L1 + 0.2*SSIM + 0.1*Gradient",
+    "preprocessing": "raw",
+    "synthetic_augmentation": "Order B (Speckle -> Gaussian -> Downsample)",
+    "seed": 42
+}

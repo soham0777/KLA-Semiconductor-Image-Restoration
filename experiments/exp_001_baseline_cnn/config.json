@@ -1,0 +1,8 @@
+{
+    "experiment_id": "exp_001_baseline_cnn",
+    "architecture": "Baseline CNN",
+    "loss_function": "L1",
+    "preprocessing": "raw",
+    "synthetic_augmentation": false,
+    "notes": "Phase 2 baseline reference model"
+}

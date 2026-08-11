@@ -1,0 +1,15 @@
+{
+    "hardware": "Intel(R) UHD Graphics 770 / Intel CPU Execution Engine",
+    "device": "CPU",
+    "batch_size": 1,
+    "num_test_images": 100,
+    "disk_read_ms": 0.18376827239990234,
+    "tensor_prep_ms": 0.0003457069396972656,
+    "model_forward_ms": 5.6729841232299805,
+    "postprocess_ms": 0.07246255874633789,
+    "disk_write_ms": 0.7616114616394043,
+    "end_to_end_mean_ms": 6.691172122955322,
+    "end_to_end_median_ms": 6.438612937927246,
+    "end_to_end_p95_ms": 8.144962787628174,
+    "throughput_fps": 149.45064655702282
+}

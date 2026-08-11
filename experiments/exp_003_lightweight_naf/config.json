@@ -1,0 +1,8 @@
+{
+    "experiment_id": "exp_003_lightweight_naf",
+    "architecture": "Lightweight NAFNet",
+    "loss_function": "L1",
+    "preprocessing": "raw",
+    "synthetic_augmentation": false,
+    "notes": "Simplified channel attention & feature gating"
+}

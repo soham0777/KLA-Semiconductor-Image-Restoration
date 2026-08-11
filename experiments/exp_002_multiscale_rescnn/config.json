@@ -1,0 +1,8 @@
+{
+    "experiment_id": "exp_002_multiscale_rescnn",
+    "architecture": "Multi-Scale ResCNN",
+    "loss_function": "L1",
+    "preprocessing": "raw",
+    "synthetic_augmentation": false,
+    "notes": "Parallel 3x3, 5x5, dilated convolution branches"
+}

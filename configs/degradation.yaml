@@ -1,0 +1,19 @@
+# Synthetic Degradation Engine Configuration
+# Configures degradation mechanisms based on estimated dataset parameters.
+
+degradation:
+  enabled: true
+  probability: 0.5
+  order: "speckle_gauss_down"  # Options: "speckle_gauss_down", "down_gauss_speckle", "gauss_down_speckle"
+  
+  speckle_noise:
+    min_sigma: 0.02
+    max_sigma: 0.12
+    
+  gaussian_noise:
+    min_sigma: 0.01
+    max_sigma: 0.08
+    
+  downsampling:
+    scale_factor: 2.0
+    methods: ["bicubic", "bilinear", "box"]

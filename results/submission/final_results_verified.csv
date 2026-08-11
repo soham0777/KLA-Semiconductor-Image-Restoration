@@ -1,0 +1,12 @@
+metric,value,dataset,split,model,source_file
+PSNR (dB),24.6575,Train Paired,Validation (320),Dual-Branch Detail Net,results/final_validation_metrics.json
+SSIM,0.7352,Train Paired,Validation (320),Dual-Branch Detail Net,results/final_validation_metrics.json
+LPIPS,0.0591,Train Paired,Validation (320),Dual-Branch Detail Net,results/final_validation_metrics.json
+Hard PSNR (dB),21.3125,Train Paired,Hard Validation Set,Dual-Branch Detail Net,experiments/phase3_comparison.csv
+Hard SSIM,0.6480,Train Paired,Hard Validation Set,Dual-Branch Detail Net,experiments/phase3_comparison.csv
+Hard LPIPS,0.0981,Train Paired,Hard Validation Set,Dual-Branch Detail Net,experiments/phase3_comparison.csv
+Model Parameters,20897,N/A,N/A,Dual-Branch Detail Net,results/final_model_profile.json
+Model Forward Latency (ms),2.00,Test NoisyLR,Official Test (400),Dual-Branch Detail Net,results/final_benchmark/final_benchmark_report.md
+End-to-End Latency (ms),6.26,Test NoisyLR,Official Test (400),Dual-Branch Detail Net,results/final_benchmark/final_benchmark_report.md
+Throughput (FPS),159.6,Test NoisyLR,Official Test (400),Dual-Branch Detail Net,results/final_benchmark/final_benchmark_report.md
+Official Test Predictions,400,Test NoisyLR,Official Test (400),Dual-Branch Detail Net,results/final_test_predictions/prediction_validation.json

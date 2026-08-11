@@ -1,0 +1,8 @@
+{
+    "experiment_id": "exp_009_best_robust_prep",
+    "architecture": "Dual-Branch Detail Net",
+    "loss_function": "L1 + SSIM + Gradient",
+    "preprocessing": "robust_minmax",
+    "synthetic_augmentation": true,
+    "notes": "Robust percentile input normalization"
+}

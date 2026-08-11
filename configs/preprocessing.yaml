@@ -1,0 +1,13 @@
+# Configuration for Input Image Preprocessing and Normalization Modes
+# Used to handle out-of-bounds NoisyLR values [-0.22, 1.90] explicitly.
+
+preprocessing:
+  mode: "raw"  # Options: "raw", "zscore", "robust_minmax"
+  
+  dataset_stats:
+    mean: 0.4335
+    std: 0.2073
+    min_val: -0.2249
+    max_val: 1.8955
+    p_0_1: -0.0521
+    p_99_9: 1.3410

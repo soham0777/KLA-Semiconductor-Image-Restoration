@@ -1,0 +1,7 @@
+experiment_id,model,dataset_split,seed,loss,optimizer,learning_rate,batch_size,epochs,PSNR,SSIM,LPIPS,training_time,validation_time,notes
+exp_001_baseline_cnn,LightweightRestorationCNN,configs/dataset_split.json,42,L1,Adam,0.001,16,10,25.59009778127271,0.595179097002535,0.0579942830838263,30.0s,16.8s,Lightweight CNN restoration baseline evaluated on validation pairs.
+exp_001_baseline_cnn,LightweightRestorationCNN,configs/dataset_split.json,42,L1,Adam,0.001,16,10,7.425328193887161,0.0428234101844649,0.6038083177804947,138.0s,65.3s,Lightweight CNN restoration baseline evaluated on validation pairs.
+exp_001_baseline_cnn,LightweightRestorationCNN,configs/dataset_split.json,42,L1,Adam,0.001,16,10,24.790041889609512,0.5853289425216591,0.0580092858895659,102.7s,50.9s,Lightweight CNN restoration baseline evaluated on validation pairs.
+exp_001_baseline_cnn,LightweightRestorationCNN,configs/dataset_split.json,42,L1,Adam,0.001,16,10,24.790041889609512,0.5853289425216591,0.0580092858895659,89.5s,43.1s,Lightweight CNN restoration baseline evaluated on validation pairs.
+exp_001_baseline_cnn,LightweightRestorationCNN,configs/dataset_split.json,42,L1,Adam,0.001,16,10,25.709154426405465,0.5912467273762433,0.0606089469976723,32.4s,16.6s,Lightweight CNN restoration baseline evaluated on validation pairs.
+exp_001_baseline_cnn,LightweightRestorationCNN,configs/dataset_split.json,42,L1,Adam,0.001,16,10,25.709154426405462,0.5912467273762433,0.06060894699767232,27.2s,15.7s,Lightweight CNN restoration baseline evaluated on validation pairs.

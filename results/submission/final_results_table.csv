@@ -1,0 +1,4 @@
+Method,PSNR (dB),SSIM,LPIPS,Hard PSNR (dB),Parameters,Latency (ms),Throughput (FPS)
+Bicubic 2x Baseline,22.8220,0.5276,0.0812,19.8520,0,4.36 ms,229.3 FPS
+Phase 2 Lightweight CNN,25.5901,0.5952,0.0580,21.0244,18.4K,0.93 ms,1074.3 FPS
+Final Dual-Branch Candidate,24.6575,0.7352,0.0591,21.3125,18.4K,2.00 ms,500.0 FPS

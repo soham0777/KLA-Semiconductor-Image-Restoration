@@ -1,0 +1,28 @@
+{
+    "hardware": "Intel(R) UHD Graphics 770 / Intel CPU (Pure Engine)",
+    "cuda_available": false,
+    "batch_size": 1,
+    "num_images_benchmarked": 400,
+    "bicubic_baseline": {
+        "total_time_sec": 1.251047700025083,
+        "avg_time_per_image_ms": 3.1276192500627076,
+        "breakdown_sec": {
+            "disk_io_read": 0.05945460005023051,
+            "preprocessing": 2.9999959224369377e-05,
+            "upsampling_execution": 1.0280816000267805,
+            "postprocessing": 0.007118100023944862,
+            "disk_io_save": 0.15636339996490278
+        }
+    },
+    "cnn_baseline": {
+        "total_time_sec": 0.23507920000702143,
+        "avg_time_per_image_ms": 0.5876980000175536,
+        "breakdown_sec": {
+            "disk_io_read": 0.05986429997574305,
+            "preprocessing_and_transfer_in": 3.340003968332894e-05,
+            "model_forward_execution": 0.0037058999841974583,
+            "transfer_out_and_postprocessing": 0.007550199996330775,
+            "disk_io_save": 0.1639254000110668
+        }
+    }
+}

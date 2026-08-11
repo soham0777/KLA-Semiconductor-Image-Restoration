@@ -1,0 +1,8 @@
+{
+    "experiment_id": "exp_007_best_ssim_perceptual",
+    "architecture": "Dual-Branch Detail Net",
+    "loss_function": "L1 + SSIM + Perceptual",
+    "preprocessing": "raw",
+    "synthetic_augmentation": false,
+    "notes": "Added Perceptual feature loss"
+}

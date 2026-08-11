@@ -1,0 +1,8 @@
+{
+    "experiment_id": "exp_008_best_synth_aug",
+    "architecture": "Dual-Branch Detail Net",
+    "loss_function": "L1 + SSIM + Gradient",
+    "preprocessing": "raw",
+    "synthetic_augmentation": true,
+    "notes": "Added synthetic degradation augmentation (Order B)"
+}

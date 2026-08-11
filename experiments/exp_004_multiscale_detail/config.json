@@ -1,0 +1,8 @@
+{
+    "experiment_id": "exp_004_multiscale_detail",
+    "architecture": "Dual-Branch Detail Net",
+    "loss_function": "L1",
+    "preprocessing": "raw",
+    "synthetic_augmentation": false,
+    "notes": "Dual-branch Denoising + High-Frequency Edge pathway"
+}

@@ -1,0 +1,8 @@
+{
+    "experiment_id": "exp_010_final_candidate",
+    "architecture": "Dual-Branch Detail Net",
+    "loss_function": "L1 + SSIM + Gradient",
+    "preprocessing": "robust_minmax",
+    "synthetic_augmentation": true,
+    "notes": "Final Candidate Model for KLA Competition"
+}

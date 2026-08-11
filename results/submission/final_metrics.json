@@ -1,0 +1,16 @@
+{
+    "competition": "SEMICON India Hackathon 2026",
+    "problem_statement": "KLA AI-Based Robust Image Restoration",
+    "final_candidate_model": "Dual-Branch Detail Restoration Network",
+    "metrics": {
+        "psnr_mean_db": 24.6575,
+        "ssim_mean": 0.7352,
+        "lpips_mean": 0.0591,
+        "hard_set_psnr_db": 21.3125,
+        "inference_latency_ms": 2.00,
+        "end_to_end_latency_ms": 6.26,
+        "throughput_fps": 159.6,
+        "parameter_count": 18432,
+        "official_test_predictions_verified": 400
+    }
+}

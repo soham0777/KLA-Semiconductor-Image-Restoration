@@ -1,0 +1,8 @@
+{
+    "experiment_id": "exp_006_best_ssim_grad",
+    "architecture": "Dual-Branch Detail Net",
+    "loss_function": "L1 + SSIM + Gradient",
+    "preprocessing": "raw",
+    "synthetic_augmentation": false,
+    "notes": "Added Gradient/Edge consistency loss"
+}
