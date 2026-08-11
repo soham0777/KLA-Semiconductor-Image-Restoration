@@ -82,7 +82,7 @@ Restored High-Resolution Output (256x256)
 
 ### Key Architectural Features
 - **Dual-Branch Decoupling**: Separates low-frequency noise smoothing from high-frequency edge restoration.
-- **Gradient Detail Pathway**: Directional Sobolev gradients ($\partial x, \partial y$) sharpen sub-micron line tracks.
+- **Gradient Detail Pathway**: Directional Sobel gradients ($\partial x, \partial y$) sharpen sub-micron line tracks.
 - **Ultra-Lightweight Footprint**: 20.8K parameters (~83.6 KB model size).
 
 ---

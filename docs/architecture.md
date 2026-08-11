@@ -23,7 +23,7 @@ NoisyLR (128x128) ── Split ─┤                                           
 
 ### B. High-Frequency Edge Branch
 - **Objective**: Extraction and restoration of sharp directional sub-micron contact line edges.
-- **Operations**: Directional Sobolev Gradients ($\partial x, \partial y$) $\to \text{Magnitude} \to 2.0\times \text{Spatial Upsampling}$.
+- **Operations**: Directional Sobel Gradients ($\partial x, \partial y$) $\to \text{Magnitude} \to 2.0\times \text{Spatial Upsampling}$.
 
 ### C. Feature Fusion Layer
 - **Formula**: $\hat{I}_{\text{restored}} = I_{\text{main}} + \lambda_{\text{detail}} \cdot I_{\text{edge}}$, where $\lambda_{\text{detail}} = 0.22$.

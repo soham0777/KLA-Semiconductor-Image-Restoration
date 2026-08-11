@@ -70,7 +70,7 @@ flowchart LR
 
 ### Core Architecture Components
 1. **Main Denoising Branch**: Smooths background speckle and additive Gaussian noise.
-2. **High-Frequency Edge Branch**: Calculates directional Sobolev gradients ($\partial x, \partial y$) to preserve sub-micron line tracks.
+2. **Sobel-based High-Frequency Detail Branch**: Calculates directional Sobel gradients ($\partial x, \partial y$) to preserve sub-micron line tracks.
 3. **Feature Fusion**: Combines low-frequency spatial structure with edge residual maps ($\lambda_{\text{detail}} = 0.22$).
 
 ---
@@ -96,7 +96,7 @@ where $\lambda_1 = 1.0$, $\lambda_{\text{SSIM}} = 0.2$, and $\lambda_{\text{grad
 | **Final Dual-Branch Candidate** | **24.6575 dB** | **0.7352** | **0.0591** | **21.3125 dB** |
 
 ### Metric Trade-Off Explanation
-The final candidate model does not maximize PSNR alone. Incorporating Gradient Consistency Loss ($\mathcal{L}_{\text{gradient}}$) slightly penalizes raw L1 variance to achieve a massive **+0.1400 (+19.1%) increase in Structural Similarity (SSIM = 0.7352)**, successfully resolving the sub-micron edge blurring failure mode observed in Phase 2.
+The final candidate improves SSIM from 0.5952 to 0.7352, a +0.1400 absolute gain, while improving hard-set PSNR from 21.0244 dB to 21.3125 dB.
 
 ---
 
@@ -115,7 +115,7 @@ The final candidate model does not maximize PSNR alone. Incorporating Gradient C
 
 ### 1. Installation
 ```bash
-git clone https://github.com/KLA-Hackathon-2026/KLA-Semiconductor-Image-Restoration.git
+git clone https://github.com/soham0777/KLA-Semiconductor-Image-Restoration.git
 cd KLA-Semiconductor-Image-Restoration
 pip install -r requirements.txt
 ```
@@ -123,8 +123,8 @@ pip install -r requirements.txt
 ### 2. Standalone Inference Command (Official 400 Test Images)
 ```bash
 python inference.py \
-    --input_dir "C:\Users\kadus\Downloads\Test_NoisyLR\NoisyLR" \
-    --output_dir "results/final_test_predictions" \
+    --input_dir "<PATH_TO_NOISYLR>" \
+    --output_dir "results/predictions" \
     --checkpoint "experiments/final/best_model.npz" \
     --device cpu
 ```
@@ -132,8 +132,8 @@ python inference.py \
 ### 3. Prediction Output Validation Command
 ```bash
 python scripts/validate_predictions.py \
-    --input_dir "C:\Users\kadus\Downloads\Test_NoisyLR\NoisyLR" \
-    --output_dir "results/final_test_predictions"
+    --input_dir "<PATH_TO_NOISYLR>" \
+    --output_dir "results/predictions"
 ```
 
 ### 4. Reproducible Training Command
@@ -238,7 +238,9 @@ KLA-Semiconductor-Image-Restoration/
 The original source code created by the team in this repository is released under the MIT License.
 
 ### Competition Dataset & Third-Party Materials
-The SEMICON India Hackathon 2026 dataset, KLA-provided problem statement materials, webinar resources, and third-party references are NOT redistributed in this repository and remain subject to their respective terms, licenses, and ownership. Users must obtain competition datasets through their respective authorized competition distribution mechanisms.
+The raw SEMICON India Hackathon 2026 input dataset (3,200 training pairs and 400 test input images), KLA-provided problem statement materials, webinar resources, and third-party references are NOT redistributed in this repository and remain subject to their respective terms, licenses, and ownership.
+
+As mandated by official i4C submission guidelines, the model's **400 restored test outputs** are provided in `results/final_test_predictions/`. Users must obtain raw input datasets through authorized competition channels.
 
 The MIT License applies strictly to original code and documentation created by the authors.
 
@@ -257,6 +259,6 @@ Developed as a participant solution for the SEMICON India Hackathon 2026 KLA pro
   author = {SEMICON India Hackathon Team},
   title = {AI-Based Restoration of Degraded Images for Semiconductor Inspection},
   year = {2026},
-  url = {https://github.com/KLA-Hackathon-2026/KLA-Semiconductor-Image-Restoration}
+  url = {https://github.com/soham0777/KLA-Semiconductor-Image-Restoration}
 }
 ```

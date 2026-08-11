@@ -7,7 +7,7 @@ date-released: 2026-08-11
 authors:
   - family-names: "SEMICON India Hackathon Team"
     given-names: "ML Engineering Division"
-repository-code: "https://github.com/KLA-Hackathon-2026/KLA-Semiconductor-Image-Restoration"
+repository-code: "https://github.com/soham0777/KLA-Semiconductor-Image-Restoration"
 keywords:
   - semiconductor
   - image-restoration

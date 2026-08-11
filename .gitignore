@@ -55,13 +55,13 @@ venv.bak/
 .DS_Store
 Thumbs.db
 
-# Private Datasets, Binary Output Predictions & Temporary Artifacts (Excluded from Git)
+# Exclude Raw Input Datasets & Temporary Artifacts
 *.npy
+!results/final_test_predictions/*.npy
 data/
 downloads/
 train/
 Test_NoisyLR/
-results/final_test_predictions/
 results/benchmark/bench_outputs/
 results/final_benchmark/temp_preds/
 *.tar.gz

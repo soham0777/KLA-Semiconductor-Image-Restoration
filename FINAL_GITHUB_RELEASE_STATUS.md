@@ -12,7 +12,7 @@
 - [x] **Dataset Excluded**: 3,200 training images & 400 test images excluded from Git tracking via `.gitignore`.
 - [x] **Official Test Inputs Excluded**: `Test_NoisyLR/` excluded via `.gitignore`.
 - [x] **Official Test Predictions Excluded**: `results/final_test_predictions/` excluded via `.gitignore`.
-- [x] **Personal Paths Removed**: All `C:\Users\kadus...` references replaced with dynamic arguments or relative paths.
+- [x] **Personal Paths Removed**: All personal Windows paths replaced with dynamic arguments or relative placeholders.
 - [x] **Credentials Audit**: Zero API keys, passwords, or tokens in codebase.
 - [x] **SSIM Claim Corrected**: Updated all references to **`SSIM: 0.7352 (+0.1400 absolute gain vs baseline)`**.
 - [x] **Performance Claims Audited**: Measured on local Intel CPU / UHD 770 hardware. Zero fabricated claims.

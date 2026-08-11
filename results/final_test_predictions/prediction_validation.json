@@ -1,0 +1,13 @@
+{
+    "status": "PASSED",
+    "input_count": 400,
+    "output_count": 400,
+    "shape_verified": [
+        256,
+        256
+    ],
+    "dtype_verified": "float32",
+    "nan_detected": 0,
+    "inf_detected": 0,
+    "errors": []
+}
