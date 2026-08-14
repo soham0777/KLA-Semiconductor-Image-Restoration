@@ -151,6 +151,21 @@ python evaluate.py \
 
 ---
 
+## ⚡ Interactive Google Colab Demo
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/soham0777/KLA-Semiconductor-Image-Restoration/blob/main/notebooks/KLA_Semiconductor_Image_Restoration_Colab.ipynb)
+
+Experience the frozen Dual-Branch Detail Restoration Network interactively without local installation:
+
+1. Click the **Open In Colab** badge above to launch [`notebooks/KLA_Semiconductor_Image_Restoration_Colab.ipynb`](https://github.com/soham0777/KLA-Semiconductor-Image-Restoration/blob/main/notebooks/KLA_Semiconductor_Image_Restoration_Colab.ipynb).
+2. Connect to a free CPU or T4/GPU runtime.
+3. Run Section `02 — Environment & Hardware Setup` to clone the repository and initialize dependencies.
+4. Select your preferred Input Mode (Direct `.npy` Upload, `.zip` Archive Upload, or Google Drive Mount).
+5. Run automated validation, visual comparison, bicubic baseline, AI restoration, optional GT evaluation, and latency benchmarking.
+6. Export and download restored outputs (`256x256 float32`), CSV summaries, and JSON reports in `restoration_results.zip`.
+
+---
+
 ## ⚠️ Failure Analysis & Verified Limitations
 
 ### Verified Failure Modes

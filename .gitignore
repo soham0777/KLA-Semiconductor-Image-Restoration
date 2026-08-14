@@ -64,5 +64,6 @@ train/
 Test_NoisyLR/
 results/benchmark/bench_outputs/
 results/final_benchmark/temp_preds/
+results/export/
 *.tar.gz
 *.zip
