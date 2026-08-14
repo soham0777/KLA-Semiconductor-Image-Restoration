@@ -11,11 +11,39 @@ from src.models_phase3 import MultiScaleDetailNetModel
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Official Standalone Inference Engine for Semiconductor Image Restoration")
-    parser.add_argument("--input_dir", type=str, required=True, help="Directory containing .npy NoisyLR input files")
-    parser.add_argument("--output_dir", type=str, required=True, help="Target directory to save restored .npy output files")
-    parser.add_argument("--checkpoint", type=str, default=r"experiments/final/best_model.npz", help="Path to trained model weights checkpoint (.npz or .pth)")
-    parser.add_argument("--device", type=str, default="cpu", help="Device for execution (cpu or cuda)")
-    return parser.parse_args()
+    parser.add_argument("pos_input", type=str, nargs="?", default=None, help="Positional input directory path")
+    parser.add_argument("pos_output", type=str, nargs="?", default=None, help="Positional output directory path")
+    parser.add_argument("--input_dir", "--input-dir", "--input", type=str, default=None, help="Directory containing .npy NoisyLR input files")
+    parser.add_argument("--output_dir", "--output-dir", "--output", type=str, default=None, help="Target directory to save restored .npy output files")
+    parser.add_argument("--checkpoint", type=str, default="experiments/final/best_model.npz", help="Path to trained model weights checkpoint (.npz)")
+    parser.add_argument("--device", type=str, default=None, help="Device for execution (cpu or cuda)")
+    
+    parsed = parser.parse_args()
+    
+    # Resolve input directory
+    input_path = parsed.input_dir or parsed.pos_input
+    if not input_path:
+        parser.error("Input directory path is required (pass via --input_dir or as 1st positional argument).")
+        
+    # Resolve output directory
+    output_path = parsed.output_dir or parsed.pos_output
+    if not output_path:
+        parser.error("Output directory path is required (pass via --output_dir or as 2nd positional argument).")
+        
+    # Resolve device auto-detection if not specified
+    device = parsed.device
+    if not device:
+        try:
+            import torch
+            device = "cuda" if torch.cuda.is_available() else "cpu"
+        except Exception:
+            device = "cpu"
+            
+    parsed.input_dir = input_path
+    parsed.output_dir = output_path
+    parsed.device = device
+    
+    return parsed
 
 def run_inference():
     args = parse_args()
@@ -48,6 +76,8 @@ def run_inference():
             print(f"Successfully loaded checkpoint: {args.checkpoint}")
         except Exception as e:
             print(f"Warning: Could not load checkpoint weights ({e}). Using initialized weights.")
+    else:
+        print(f"Warning: Checkpoint file not found at {args.checkpoint}. Using initialized weights.")
 
     t_start = time.time()
     success_count = 0
@@ -79,8 +109,8 @@ def run_inference():
             print(f"[ERROR] Failed to process {fpath.name}: {err}")
             
     t_total = time.time() - t_start
-    ms_per_img = (t_total / len(npy_files)) * 1000.0
-    fps = len(npy_files) / t_total
+    ms_per_img = (t_total / max(1, len(npy_files))) * 1000.0
+    fps = len(npy_files) / max(0.0001, t_total)
     
     print("\n" + "=" * 80)
     print("INFERENCE RUN COMPLETE")
