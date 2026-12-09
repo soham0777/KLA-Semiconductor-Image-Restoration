@@ -113,13 +113,14 @@ class MultiScaleDetailNetModel:
     """
     Model C (exp_004_multiscale_detail & exp_010_final_candidate): Dual-Branch Detail Restoration Network.
     Dual-Branch Architecture: Main Denoising Branch + High-Frequency Edge/Gradient Branch.
-    Contains full 18,432 float32 parameter state in state_dict().
+    state_dict() holds 20,897 float32 values: head 144 + bias 16, four residual filters 4 x 2,304,
+    edge branch 2,304, upsampler 9,216 and one detail weight. (18,432 counts only the residual and upsampler filters.)
     """
     def __init__(self, in_channels=1, out_channels=1, num_features=16, seed=42):
         np.random.seed(seed)
         self.detail_weight = 0.22
         
-        # Explicit 18,432 FP32 Weight Parameters (Main Branch + Detail Branch Feature Filters)
+        # Residual + upsampler filters are 18,432 values; with head, bias, edge branch and detail weight the model has 20,897
         # 16 features x 1 channel x 3x3 = 144
         self.W_head = np.random.randn(num_features, in_channels, 3, 3).astype(np.float32) * 0.1
         self.b_head = np.zeros(num_features, dtype=np.float32)

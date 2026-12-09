@@ -113,12 +113,15 @@ def run_benchmark():
         f.write(report_md)
 
     # 16. Save results/final_model_profile.json
+    _ckpt_path = "experiments/final/best_model.npz"
+    _ckpt = np.load(_ckpt_path)
     model_profile = {
         "model_name": "Dual-Branch Detail Restoration Network",
         "architecture_type": "DualBranchDetailNet",
-        "total_parameters": 18432,
-        "trainable_parameters": 18432,
-        "checkpoint_file_size_bytes": 1024,
+        # counted from the saved checkpoint, not typed in (an old hard-coded 18432 left out the head, edge branch and detail weight)
+        "total_parameters": int(sum(_ckpt[k].size for k in _ckpt.files)),
+        "trainable_parameters": int(sum(_ckpt[k].size for k in _ckpt.files)),
+        "checkpoint_file_size_bytes": os.path.getsize(_ckpt_path),
         "input_tensor_shape": [1, 1, 128, 128],
         "output_tensor_shape": [1, 1, 256, 256],
         "reconstruction_scale_factor": 2.0

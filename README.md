@@ -19,9 +19,11 @@
 | **Validation SSIM** | **0.7352** (+0.1400 absolute) | 0.5952 | 0.5276 | [`results/final_validation_metrics.json`](results/final_validation_metrics.json) |
 | **Validation LPIPS** | **0.0591** | 0.0580 | 0.0812 | [`results/final_validation_metrics.json`](results/final_validation_metrics.json) |
 | **Hard-Set PSNR (dB)** | **21.3125 dB** | 21.0244 dB | 19.8520 dB | [`experiments/phase3_comparison.csv`](experiments/phase3_comparison.csv) |
-| **Parameter Count** | **20,897** | 18,432 | 0 | [`results/final_model_profile.json`](results/final_model_profile.json) |
+| **Parameter Count** | **20,897** | 93,093 ¹ | 0 | [`results/final_model_profile.json`](results/final_model_profile.json) |
 | **Model Forward Latency** | **2.00 ms / image** | 0.93 ms / image | — | [`results/final_benchmark/final_benchmark_report.md`](results/final_benchmark/final_benchmark_report.md) |
 | **End-to-End Latency** | **6.26 ms / image** | — | 4.36 ms / image | [`results/final_benchmark/final_benchmark_report.md`](results/final_benchmark/final_benchmark_report.md) |
+
+¹ Counted from `src/model.py` (`LightweightRestorationCNN` with its default settings, the one `scripts/benchmark.py` times). An earlier version of this table showed 18,432 here; that figure is a partial count of the *final* model (its residual and upsampler filters only).
 
 *Note*: Metrics represent evaluation on the 320-sample validation split (`configs/dataset_split.json`).
 
