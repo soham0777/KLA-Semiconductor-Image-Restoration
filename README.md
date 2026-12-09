@@ -29,6 +29,23 @@
 
 ---
 
+## 👀 See it
+
+<div align="center">
+<img src="docs/media/restoration.gif" width="340" alt="Crossfade on validation image 000093: noisy 128 by 128 input, the model's 256 by 256 restoration, and the ground truth"/>
+</div>
+
+<sub>Validation image `000093`: noisy input → restored → ground truth (PSNR 30.77 dB, SSIM 0.78), cut from [`results/final_visuals/quality_sample_05_000093.png`](results/final_visuals/quality_sample_05_000093.png).</sub>
+
+| A good case | A hard case |
+|:---:|:---:|
+| <img src="results/final_visuals/quality_sample_05_000093.png" width="100%" alt="Ground truth, noisy input and restored output for image 000093"/> | <img src="results/final_visuals/quality_sample_01_000051.png" width="100%" alt="Ground truth, noisy input and restored output for a fine noise-like texture, image 000051"/> |
+| Clear structure: the edges come back and most of the speckle is removed. | Fine texture close to the noise frequency: the model smooths it (SSIM 0.23). The [failure analysis](results/final_failure_analysis/) has more of these. |
+
+**Why SSIM rose while PSNR fell.** The final model is tuned for structure: SSIM goes from 0.595 (baseline CNN) to 0.735, while PSNR drops by about 0.9 dB. For inspection, keeping line edges and contact shapes matters more than matching every pixel's brightness, which is what PSNR rewards.
+
+---
+
 ## 🔍 Problem Statement & Semiconductor Inspection Challenges
 
 Semiconductor wafer inspection images captured during optical or electron beam inspection suffer from severe compound degradations:
