@@ -1,9 +1,9 @@
 {
     "model_name": "Dual-Branch Detail Restoration Network",
     "architecture_type": "DualBranchDetailNet",
-    "total_parameters": 18432,
-    "trainable_parameters": 18432,
-    "checkpoint_file_size_bytes": 1024,
+    "total_parameters": 20897,
+    "trainable_parameters": 20897,
+    "checkpoint_file_size_bytes": 85816,
     "input_tensor_shape": [
         1,
         1,

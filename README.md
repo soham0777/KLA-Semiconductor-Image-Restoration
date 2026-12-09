@@ -19,9 +19,11 @@
 | **Validation SSIM** | **0.7352** (+0.1400 absolute) | 0.5952 | 0.5276 | [`results/final_validation_metrics.json`](results/final_validation_metrics.json) |
 | **Validation LPIPS** | **0.0591** | 0.0580 | 0.0812 | [`results/final_validation_metrics.json`](results/final_validation_metrics.json) |
 | **Hard-Set PSNR (dB)** | **21.3125 dB** | 21.0244 dB | 19.8520 dB | [`experiments/phase3_comparison.csv`](experiments/phase3_comparison.csv) |
-| **Parameter Count** | **20,897** | 18,432 | 0 | [`results/final_model_profile.json`](results/final_model_profile.json) |
+| **Parameter Count** | **20,897** | 93,093 ¹ | 0 | [`results/final_model_profile.json`](results/final_model_profile.json) |
 | **Model Forward Latency** | **2.00 ms / image** | 0.93 ms / image | — | [`results/final_benchmark/final_benchmark_report.md`](results/final_benchmark/final_benchmark_report.md) |
 | **End-to-End Latency** | **6.26 ms / image** | — | 4.36 ms / image | [`results/final_benchmark/final_benchmark_report.md`](results/final_benchmark/final_benchmark_report.md) |
+
+¹ Counted from `src/model.py` (`LightweightRestorationCNN` with its default settings, the one `scripts/benchmark.py` times). An earlier version of this table showed 18,432 here; that figure is a partial count of the *final* model (its residual and upsampler filters only).
 
 *Note*: Metrics represent evaluation on the 320-sample validation split (`configs/dataset_split.json`).
 
@@ -92,11 +94,13 @@ where $\lambda_1 = 1.0$, $\lambda_{\text{SSIM}} = 0.2$, and $\lambda_{\text{grad
 | Method | PSNR (dB) ↑ | SSIM ↑ | LPIPS ↓ | Hard-Set PSNR ↑ |
 | :--- | :---: | :---: | :---: | :---: |
 | **Bicubic 2x Baseline** | 22.8220 dB | 0.5276 | 0.0812 | 19.8520 dB |
-| **Phase 2 Baseline CNN** | 25.5901 dB | 0.5952 | 0.0580 | 21.0244 dB |
+| **Baseline CNN** | 25.5901 dB | 0.5952 | 0.0580 | 21.0244 dB |
 | **Final Dual-Branch Candidate** | **24.6575 dB** | **0.7352** | **0.0591** | **21.3125 dB** |
 
 ### Metric Trade-Off Explanation
-The final candidate improves SSIM from 0.5952 to 0.7352, a +0.1400 absolute gain, while improving hard-set PSNR from 21.0244 dB to 21.3125 dB.
+The final candidate improves SSIM from 0.5952 to 0.7352, a +0.1400 absolute gain, while improving hard-set PSNR from 21.0244 dB to 21.3125 dB. On the main validation set its PSNR is 0.93 dB **lower** than the baseline CNN (24.66 vs 25.59 dB): the gain is in structure (SSIM), not in pixel error.
+
+> The final model is a NumPy/SciPy implementation (`src/models_phase3.py`) loading `experiments/final/best_model.npz` (20,897 values, counted from the file). The baseline CNN checkpoint in `experiments/exp_001_baseline_cnn/` holds a single placeholder value, so the baseline row cannot be re-run from this repo.
 
 ---
 
