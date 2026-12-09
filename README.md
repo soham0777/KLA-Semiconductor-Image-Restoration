@@ -92,11 +92,13 @@ where $\lambda_1 = 1.0$, $\lambda_{\text{SSIM}} = 0.2$, and $\lambda_{\text{grad
 | Method | PSNR (dB) ↑ | SSIM ↑ | LPIPS ↓ | Hard-Set PSNR ↑ |
 | :--- | :---: | :---: | :---: | :---: |
 | **Bicubic 2x Baseline** | 22.8220 dB | 0.5276 | 0.0812 | 19.8520 dB |
-| **Phase 2 Baseline CNN** | 25.5901 dB | 0.5952 | 0.0580 | 21.0244 dB |
+| **Baseline CNN** | 25.5901 dB | 0.5952 | 0.0580 | 21.0244 dB |
 | **Final Dual-Branch Candidate** | **24.6575 dB** | **0.7352** | **0.0591** | **21.3125 dB** |
 
 ### Metric Trade-Off Explanation
-The final candidate improves SSIM from 0.5952 to 0.7352, a +0.1400 absolute gain, while improving hard-set PSNR from 21.0244 dB to 21.3125 dB.
+The final candidate improves SSIM from 0.5952 to 0.7352, a +0.1400 absolute gain, while improving hard-set PSNR from 21.0244 dB to 21.3125 dB. On the main validation set its PSNR is 0.93 dB **lower** than the baseline CNN (24.66 vs 25.59 dB): the gain is in structure (SSIM), not in pixel error.
+
+> The final model is a NumPy/SciPy implementation (`src/models_phase3.py`) loading `experiments/final/best_model.npz` (20,897 values, counted from the file). The baseline CNN checkpoint in `experiments/exp_001_baseline_cnn/` holds a single placeholder value, so the baseline row cannot be re-run from this repo.
 
 ---
 
