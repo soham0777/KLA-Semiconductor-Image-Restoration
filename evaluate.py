@@ -70,10 +70,8 @@ def main():
                 gt_arr = np.load(gt_path)
                 pred_arr = np.load(pred_dict[gt_path.name])
                 
-                while gt_arr.ndim > 2:
-                    gt_arr = gt_arr.squeeze(0)
-                while pred_arr.ndim > 2:
-                    pred_arr = pred_arr.squeeze(0)
+                gt_arr = np.squeeze(gt_arr)
+                pred_arr = np.squeeze(pred_arr)
                     
                 pred_clipped = np.clip(pred_arr, 0.0, 1.0)
                 

@@ -34,8 +34,7 @@ def run_benchmark():
         t1 = time.time()
         
         # 2. Reshape / Tensor Prep
-        while arr_lr.ndim > 2:
-            arr_lr = arr_lr.squeeze(0)
+        arr_lr = np.squeeze(arr_lr)
         t2 = time.time()
         
         # 3. Model Forward Execution
