@@ -87,9 +87,8 @@ def run_inference():
             # 1. Read NoisyLR float32 input
             arr_lr = np.load(fpath)
             
-            # 2. Reshape if necessary (128x128)
-            while arr_lr.ndim > 2:
-                arr_lr = arr_lr.squeeze(0)
+            # 2. Drop singleton axes, wherever they are: (128,128), (1,128,128) and (128,128,1) all work
+            arr_lr = np.squeeze(arr_lr)
                 
             if arr_lr.shape != (128, 128):
                 raise ValueError(f"Unexpected input array shape {arr_lr.shape} in {fpath.name}")
@@ -120,6 +119,8 @@ def run_inference():
     print(f"Throughput       : {fps:.1f} FPS")
     print(f"Saved Output Dir : {output_dir}")
     print("=" * 80)
+    return success_count, len(npy_files)
 
 if __name__ == "__main__":
-    run_inference()
+    done, total = run_inference()
+    sys.exit(0 if done == total else 1)   # a partial run must not look like a success to scripts or CI

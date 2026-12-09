@@ -23,6 +23,6 @@ Every experiment directory (`experiments/exp_001` through `exp_010`) was audited
 ---
 
 ## Verification Highlights
-- **Train / Validation Dataset**: 2,880 train pairs / 320 validation pairs (Fixed Seed `42`, [`configs/dataset_split.json`](./configs/dataset_split.json)).
+- **Train / Validation Dataset**: 2,880 train pairs / 320 validation pairs (Fixed Seed `42`, [`configs/dataset_split.json`](../configs/dataset_split.json)).
 - **Test Set Isolation**: The test set at `<TEST_DIR>/NoisyLR` was **never accessed** during model selection or training. or hyperparameter tuning.
 - **Model Checkpoints**: Model weights saved in `exp_001` through `exp_010` are consistent with reported forward pass parameters.
